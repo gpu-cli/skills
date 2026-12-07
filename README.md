@@ -429,6 +429,37 @@ Claude Code nor Codex lists it to the model.
 
 ---
 
+### divide-and-conquer
+
+Cuts a plan, an epic or an oversized branch into an ordered chain of small
+tasks that each merge as one pull request, and writes them to the tracker the
+repository already uses. For work that keeps landing as one large pull request
+at the end.
+
+**Invoke:** `/divide-and-conquer`, or ask to break down a plan or split a pull request
+
+**How it works:**
+
+1. Reads the preferences that override its defaults: the conversation, the
+   repository's agent instructions, then `.divide-and-conquer.md` in the
+   repository or the home directory
+2. Slices in a fixed order: preparation with no change in behaviour,
+   additions to the contract, the behaviour one state at a time while nothing
+   reaches it, the entry point, then removals
+3. Checks each task before creating it: one change, mergeable the day it opens
+   (about 400 changed lines as a guide), and a statement of how the main branch
+   works with the rest unbuilt
+4. Shows the chain as a table and, once you agree, writes it to the tracker
+   the repository uses (Beads, Linear or GitHub issues) with the build order
+   as blocking relations; a tool that is merely installed is not used
+
+**The rule:** a pull request does not have to finish the feature; it has to
+leave the main branch working.
+
+**Path:** `skills/divide-and-conquer`
+
+---
+
 ## Contributing
 
 Skills are billed in two places, and the difference drives how they are written.
