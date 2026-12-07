@@ -443,14 +443,15 @@ at the end.
 1. Reads the preferences that override its defaults: the conversation, the
    repository's agent instructions, then `.divide-and-conquer.md` in the
    repository or the home directory
-2. Slices in a fixed order: preparation with no change in behaviour, the
-   contract, the behaviour one state at a time while nothing reaches it, then
-   the entry point
+2. Slices in a fixed order: preparation with no change in behaviour,
+   additions to the contract, the behaviour one state at a time while nothing
+   reaches it, the entry point, then removals
 3. Checks each task before creating it: one change, mergeable the day it opens
    (about 400 changed lines as a guide), and a statement of how the main branch
    works with the rest unbuilt
-4. Shows the chain as a table, then writes it to Beads, Linear or GitHub
-   issues with the build order as blocking relations
+4. Shows the chain as a table and, once you agree, writes it to the tracker
+   the repository uses (Beads, Linear or GitHub issues) with the build order
+   as blocking relations; a tool that is merely installed is not used
 
 **The rule:** a pull request does not have to finish the feature; it has to
 leave the main branch working.
