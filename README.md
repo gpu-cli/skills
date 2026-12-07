@@ -449,9 +449,12 @@ at the end.
 3. Checks each task before creating it: one change, mergeable the day it opens
    (about 400 changed lines as a guide), and a statement of how the main branch
    works with the rest unbuilt
-4. Shows the chain as a table and, once you agree, writes it to the tracker
-   the repository uses (Beads, Linear or GitHub issues) with the build order
-   as blocking relations; a tool that is merely installed is not used
+4. Writes the chain to the tracker the repository uses (Beads, Linear or
+   GitHub issues) with the build order as blocking relations, and reports it
+   as a table; it asks first only when the cut is in doubt, and a tool that
+   is merely installed is not used
+5. Ties each pull request to its one task, so the task closes when the pull
+   request merges
 
 **The rule:** a pull request does not have to finish the feature; it has to
 leave the main branch working.

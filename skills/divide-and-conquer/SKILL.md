@@ -67,25 +67,48 @@ Split a task that fails a check now, never after its code is written. When a
 piece cannot be split (a generated file, a migration that must be whole), say
 why in the task.
 
-## 4. Show the chain, then write it
+## 4. Write the chain, and ask only when in doubt
 
-Show the chain as a table before creating anything: order, title, what lands,
-how it stays hidden, estimated size, waits on. Create the tasks once the
-person agrees. Skip the wait only on an explicit request to create them in
-the tracker. With no person to agree, show the chain and stop.
+When you are already cutting tasks for the person, they should not have to
+think about pull requests. When the defaults fit, write the chain to the
+tracker without asking, then report it as a table: order, title, what lands,
+how it stays hidden, estimated size, waits on. A plan that is one small
+change is one task; say so.
+
+Ask before you create anything when:
+
+- a piece cannot get under the size guide, or cannot be split at all;
+- a contract and its first caller cannot merge apart;
+- the plan's order is unclear, or two parts block each other;
+- it is unclear whether unfinished behaviour may sit in the main branch, or
+  how to keep it out of reach;
+- a task removes or renames something released code or stored data still
+  uses;
+- the work crosses repositories, or someone else's work in progress;
+- two preferences from step 1 conflict;
+- it is unclear which tracker is in use, or you were asked for a plan and not
+  for tasks.
+
+Ask with the chain you recommend and the one question that decides it. With
+no person to answer, create the tasks the answer cannot change, leave the
+question on the epic, and stop there.
 
 Write to the tracker the repository already uses. `references/trackers.md`
 says how to tell which one that is, and holds the commands for Beads, Linear
 and GitHub issues. A tool that is merely installed is not a tracker in use:
-with none in use, give the chain in the reply and stop, and do not invent a
-file.
+with none in use, give the chain in the reply and do not invent a file.
 
 ## 5. Work the chain
 
-- One task, one branch, one pull request. Start the next from the merged main
-  branch.
-- To build on a pull request still in review, stack on it:
-  `references/branches.md`.
+- One task, one branch, one pull request, tied together the tracker's own
+  way so the task closes when the pull request merges:
+  `references/trackers.md`, "Tying a pull request to its task". Where nothing
+  closes it, close it yourself with the pull request as evidence.
+- A pull request that does only part of a task says "part of", never
+  "closes", and the task stays open.
+- Start the next task from the merged main branch. To build on a pull request
+  still in review, stack on it with a new branch and its own pull request,
+  never a second task in the same one: `references/branches.md`.
 - A pull request that grows past its task is split again: move the extra into
   a new task behind it.
 - A large branch that already exists is sliced the same way, by copying

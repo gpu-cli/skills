@@ -57,6 +57,22 @@ gh issue create --title "Signup: the form, unreachable" \
 `gh` without those flags, write "Part of #<epic>. Blocked by #<earlier>." in
 the body and keep a task list in the epic's issue in build order.
 
+## Tying a pull request to its task
+
+Each pull request names the one task it lands, in the form the tracker reads:
+
+- **Beads**: the task's id in the branch name and the pull request's title or
+  body. Nothing closes it on merge: run `bd close <id> --reason="Merged in
+  #<pr>"` once it has.
+- **Linear**: the issue key in the branch name, or `Fixes ENG-142` in the
+  pull request's body. Linear closes the issue on merge. `Part of ENG-142`
+  links it and leaves it open.
+- **GitHub issues**: `Closes #<n>` in the pull request's body. GitHub closes
+  the issue on merge. `Part of #<n>` links it and leaves it open.
+
+One closing reference per pull request. A second one means two tasks in one
+pull request: split it.
+
 ## Another tracker
 
 Use its own parent and blocking relations. If it has neither, number the
