@@ -463,6 +463,37 @@ leave the main branch working.
 
 ---
 
+### loading-states
+
+One system for waiting, the same in every project: skeletons in the shape of
+what is coming, controls that name their work, and progress with an honest time
+left. Rules an agent reads, a check that stops bare spinners coming back, one
+progress shape, and recipes for React/Next.js and a Rust command line.
+
+**Invoke:** `/loading-states audit | adopt | check | update`, or with no
+argument to improve the loading state at hand
+
+**How it works:**
+
+1. `audit` counts the waits that say nothing and writes a baseline, which only
+   goes down
+2. `adopt` writes the rules into the project's own design documents, between
+   markers, and leaves the rest alone
+3. `check` fails when a count rises, or when a rules block was edited or is
+   missing; add it to the command the project runs before a merge
+4. `update` regenerates the blocks after a newer kit is installed
+
+A project keeps two files, `.loading-states/config.json` and
+`.loading-states/baseline.json`. Its parts live in its own component library.
+
+**Path:** `skills/loading-states`
+
+**Requires:** Node 20 or newer; no packages
+
+**Test:** `bash skills/loading-states/tests/selftest.sh`
+
+---
+
 ## Contributing
 
 Skills are billed in two places, and the difference drives how they are written.

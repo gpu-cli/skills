@@ -1,0 +1,20 @@
+{
+  "valid": [
+    { "type": "progress", "state": "running", "phase": "Starting your scan" },
+    { "type": "progress", "state": "running", "phase": "Asking the model", "elapsed_seconds": 12 },
+    { "type": "progress", "state": "running", "phase": "Checking your dependencies", "units_done": 2, "units_total": 5, "unit": "checks", "elapsed_seconds": 41, "typical_seconds": 160, "seconds_left": 119 },
+    { "type": "progress", "state": "running", "phase": "Uploading", "units_done": 30, "units_total": 120, "unit": "files", "rate": 1.5, "seconds_left": 60 },
+    { "type": "progress", "state": "stalled", "phase": "Waiting for the server", "units_done": 2, "units_total": 5, "elapsed_seconds": 300 },
+    { "type": "progress", "state": "done", "phase": "Finished", "units_done": 5, "units_total": 5 },
+    { "type": "progress", "state": "failed", "phase": "The model stopped answering", "elapsed_seconds": 300 },
+    { "type": "progress", "state": "running", "phase": "A newer writer", "a_field_added_later": true }
+  ],
+  "invalid": [
+    { "why": "no phase", "event": { "type": "progress", "state": "running" } },
+    { "why": "an empty phase says nothing", "event": { "type": "progress", "state": "running", "phase": "" } },
+    { "why": "time left with nothing to base it on", "event": { "type": "progress", "state": "running", "phase": "Working", "seconds_left": 10 } },
+    { "why": "a total without a count", "event": { "type": "progress", "state": "running", "phase": "Working", "units_total": 5 } },
+    { "why": "an unknown state", "event": { "type": "progress", "state": "paused", "phase": "Working" } },
+    { "why": "a fraction of a unit", "event": { "type": "progress", "state": "running", "phase": "Working", "units_done": 1.5 } }
+  ]
+}

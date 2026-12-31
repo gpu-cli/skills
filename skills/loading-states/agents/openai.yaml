@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loading States"
+  short_description: "Waits that say what they are doing"
+  default_prompt: "Use $loading-states to audit and improve this project's loading states."
