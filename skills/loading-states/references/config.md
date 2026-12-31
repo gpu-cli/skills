@@ -40,7 +40,7 @@ run `audit`; it accepts the move because the total did not rise.
 | Class | What is counted |
 | --- | --- |
 | `content` | A spinner standing in a page, list, panel or dialog |
-| `control` | A spinner inside a button, link or menu item |
+| `control` | A spinner inside a button, link or menu item, or a label swapped for "Saving..." |
 | `terminal` | A progress line or spinner drawn outside the shared part |
 
 ## In the project's check

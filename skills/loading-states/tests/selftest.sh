@@ -64,7 +64,7 @@ printf 'fn draw() { eprint!("\\r"); }\n' > cli/progress.rs
 refuses "a check without a baseline stops" check
 passes "audit writes a baseline" audit
 says "it splits the classes" "content 2, control 2, terminal 1"
-says "it names the line" "web/Page.tsx:9  spinner inside a control"
+says "it names the line" "web/Page.tsx:9  control that waits without"
 refuses "a check fails while a document has no rules" check
 says "and names the document" "DESIGN.md: no loading-states block"
 
@@ -76,6 +76,22 @@ cp DESIGN.md first.md
 passes "adopt runs twice" adopt
 cmp -s DESIGN.md first.md && ok "the second run changes nothing" || bad "the second run changes nothing"
 passes "check passes on what was audited" check
+
+cat > web/Swap.tsx <<'TSX'
+export const Swap = ({ busy }: { busy: boolean }) => (
+  <form>
+    <p>{busy ? "Saving your work" : "Saved"}</p>
+    <PendingButton pending={busy} pendingLabel={busy ? "Restoring" : "Archiving"}>Go</PendingButton>
+    <button disabled={busy}>{busy ? "Saving..." : "Save"}</button>
+  </form>
+);
+TSX
+refuses "a label swapped inside a button fails the check" check
+says "it is the button that is named" "web/Swap.tsx"
+run audit --allow-rise
+says "text and shared parts beside it count for nothing" "content 2, control 3, terminal 1"
+rm web/Swap.tsx
+passes "taking it out again lowers the baseline" audit
 
 printf '\nAfter.\n' >> DESIGN.md
 sed -i.bak 's/Name the work/Name nothing/' DESIGN.md

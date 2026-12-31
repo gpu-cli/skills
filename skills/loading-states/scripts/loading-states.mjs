@@ -14,7 +14,7 @@ const BASELINE = ".loading-states/baseline.json";
 const CLASSES = ["content", "control", "terminal"];
 const CLASS_LABEL = {
   content: "spinner where content will be",
-  control: "spinner inside a control",
+  control: "control that waits without the shared part",
   terminal: "progress drawn outside the shared part",
 };
 
@@ -100,6 +100,9 @@ const CONTROL_TAG = /^(a|button|summary|option|Link|\w*Button|\w*MenuItem|\w*\.(
 const SPINNER_CLASS = /\banimate-spin\b|\banimate-\[[^\]]*spin[^\]]*\]/g;
 const SPINNER_TAG = /<(Loader2?|LoaderCircle|LoaderPinwheel|Spinner|CircularProgress)\b/g;
 
+/** `{busy ? "Saving..." : "Save"}`: the control changes width, and says too little. Not in an attribute. */
+const SWAPPED_LABEL = /(?<!=)\{[^{}<>?]+\?\s*(["'`])[A-Z][a-z]*ing\b[^"'`]*\1\s*:/g;
+
 /** Tags open at `offset`, outermost first, including a tag whose attributes hold it. */
 function openTags(text, offset) {
   const stack = [];
@@ -151,10 +154,13 @@ function react(source) {
     // An icon that spins is one spinner, already counted by its class.
     if (!at.some((i) => i > m.index && i < end)) at.push(m.index);
   }
-  return at.map((offset) => ({
-    offset,
-    kind: openTags(text, offset).some((name) => CONTROL_TAG.test(name)) ? "control" : "content",
-  }));
+  const inControl = (offset) => openTags(text, offset).some((name) => CONTROL_TAG.test(name));
+  const spinners = at.map((offset) => ({ offset, kind: inControl(offset) ? "control" : "content" }));
+  const swapped = [...text.matchAll(SWAPPED_LABEL)]
+    .map((m) => ({ offset: m.index, kind: "control" }))
+    // Beside a spinner in the same control it is one wait, already counted.
+    .filter(({ offset }) => inControl(offset) && !at.some((i) => i < offset && !text.slice(i, offset).includes("</button")));
+  return [...spinners, ...swapped];
 }
 
 const TERMINAL = [
