@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gpu-cli/skills/blob/main/skills/loading-states/schema/progress.schema.json",
+  "title": "Progress event",
+  "type": "object",
+  "required": ["type", "state", "phase"],
+  "properties": {
+    "type": { "const": "progress" },
+    "state": { "enum": ["running", "stalled", "done", "failed"] },
+    "phase": { "type": "string", "minLength": 1 },
+    "units_done": { "type": "integer", "minimum": 0 },
+    "units_total": { "type": "integer", "minimum": 1 },
+    "unit": { "type": "string", "minLength": 1 },
+    "rate": { "type": "number", "exclusiveMinimum": 0 },
+    "typical_seconds": { "type": "integer", "minimum": 1 },
+    "seconds_left": { "type": "integer", "minimum": 0 },
+    "elapsed_seconds": { "type": "integer", "minimum": 0 }
+  },
+  "dependentRequired": {
+    "units_total": ["units_done"],
+    "unit": ["units_done"]
+  },
+  "dependentSchemas": {
+    "seconds_left": { "anyOf": [{ "required": ["rate"] }, { "required": ["typical_seconds"] }] }
+  }
+}
